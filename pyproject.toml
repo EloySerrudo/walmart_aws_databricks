@@ -1,0 +1,20 @@
+[project]
+name = "walmart-aws-databricks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Eloy Serrudo", email = "sce0017952@est.univalle.edu" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dbt-core>=1.12.7",
+    "dbt-databricks>=1.13.1",
+]
+
+[project.scripts]
+walmart-aws-databricks = "walmart_aws_databricks:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
