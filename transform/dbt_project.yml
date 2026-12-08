@@ -7,8 +7,9 @@ test-paths: ["tests"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
+target-path: "{{ env_var('WALMART_DBT_TARGET_PATH', 'target_windows') }}"
 clean-targets:
-  - "target"
+  - "{{ env_var('WALMART_DBT_TARGET_PATH', 'target_windows') }}"
   - "dbt_packages"
 models:
   walmart_aws_databricks:

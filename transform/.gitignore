@@ -1,6 +1,10 @@
 
 target/
+target_windows/
+target_docker/
 dbt_packages/
 logs/
 .env
 dbt_internal_packages/
+profiles.yml
+.user.yml

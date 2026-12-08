@@ -1,0 +1,6 @@
+airflow-operators>=0.11.0
+# Keep Flask-AppBuilder on the SQLAlchemy version tested with Airflow 3.4.0.
+SQLAlchemy==2.0.55
+dbt-core>=1.12.7
+dbt-databricks>=1.13.1
+apache-airflow-providers-databricks==7.25.0
