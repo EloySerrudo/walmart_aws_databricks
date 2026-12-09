@@ -20,10 +20,10 @@ Databricks connection `walmart_conn` and pipeline `ingest_walmart` were configur
 
 1. In Neon, create or select a practice database named `walmart_db`. Use a fresh database or branch where the six target tables do not yet exist. The connecting role needs permission to create the schema and tables.
 2. Open a terminal in the directory containing this README. Configure `psql` with the direct host and role from the Neon **Connect** dialog (`PGHOST`, `PGUSER`, `PGSSLMODE=require`). Supply the password at the prompt.
-3. Run the command below. The [bootstrap](walmart_dataset/neon/bootstrap.psql) creates the `raw` schema, includes the [original table definitions](walmart_dataset/ddl/walmart_schema.sql) and loads the [six CSVs](walmart_dataset/data) using client-side `\copy`. It stops on the first error. An existing target table causes creation to fail and the transaction to roll back.
+3. Run the command below. The [bootstrap](dataset/neon/bootstrap.psql) creates the `raw` schema, includes the [original table definitions](dataset/ddl/walmart_schema.sql) and loads the [six CSVs](dataset/data) using client-side `\copy`. It stops on the first error. An existing target table causes creation to fail and the transaction to roll back.
 
 ```sh
-psql -X -W -d walmart_db -f walmart_dataset/neon/bootstrap.psql
+psql -X -W -d walmart_db -f dataset/neon/bootstrap.psql
 ```
 
 Compare the printed row counts with the reference dataset.
