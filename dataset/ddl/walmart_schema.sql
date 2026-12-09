@@ -1,4 +1,5 @@
 
+-- Unqualified names use the session search path. The Neon bootstrap selects raw before including this file.
 CREATE TABLE customers (
     customer_id BIGINT PRIMARY KEY,
     first_name VARCHAR(100),

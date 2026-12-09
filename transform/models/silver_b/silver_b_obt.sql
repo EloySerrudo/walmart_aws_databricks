@@ -1,3 +1,5 @@
+{# The first entry supplies the FROM relation. Later entries can join on aliases introduced earlier.
+   The employee join describes store staffing, so one item can match several employees. #}
 {% set configs = [
     {
         "table": "walmart.silver_t.silver_t_order_items",

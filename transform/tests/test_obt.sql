@@ -1,3 +1,4 @@
+-- Report missing identifiers after enrichment. Repeated, non-null order_item_id values pass this check.
 {{ config(severity='warn') }}
 
 SELECT 1 

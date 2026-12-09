@@ -4,6 +4,7 @@ from airflow.providers.databricks.operators.databricks import DatabricksRunNowOp
 from airflow.timetables.trigger import CronTriggerTimetable
 from pendulum import datetime
 
+# The schedule bounds the practice run to a single afternoon in La Paz.
 @dag(dag_id='orchestrate',
      start_date=datetime(2026, 12, 9, 12, 15, tz='America/La_Paz'),
      end_date=datetime(2026, 12, 9, 14, 14, 59, tz='America/La_Paz'),
@@ -12,6 +13,7 @@ from pendulum import datetime
      max_active_runs=1)
 def orchestrate():
 
+    # The workspace job owns extraction. Wait for it to finish before dbt reads Bronze.
     ingest_cdc = DatabricksRunNowOperator(
         task_id='ingest_cdc',
         databricks_conn_id='databricks_default',

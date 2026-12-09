@@ -1,3 +1,4 @@
+-- Including order_item_id can yield several snapshot inputs for a single dim_orders key.
 SELECT 
     DISTINCT
     order_id,
