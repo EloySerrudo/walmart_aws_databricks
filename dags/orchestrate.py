@@ -1,8 +1,15 @@
 from airflow.sdk import dag, task
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.databricks.operators.databricks import DatabricksRunNowOperator
+from airflow.timetables.trigger import CronTriggerTimetable
+from pendulum import datetime
 
-@dag
+@dag(dag_id='orchestrate',
+     start_date=datetime(2026, 12, 9, 12, 15, tz='America/La_Paz'),
+     end_date=datetime(2026, 12, 9, 14, 14, 59, tz='America/La_Paz'),
+     schedule=CronTriggerTimetable('0,15,30,45 * * * *', timezone='America/La_Paz'),
+     catchup=False,
+     max_active_runs=1)
 def orchestrate():
 
     ingest_cdc = DatabricksRunNowOperator(
